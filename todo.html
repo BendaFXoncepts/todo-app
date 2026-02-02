@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>My To-Do App</title>
+
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f2f2f2;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+            }
+
+            .box {
+                background: white;
+                padding: 20px;
+                width: 300px;
+                border-radius: 10px;
+                box-shadow: 0 4px 10px rgba(0,0,0,0,1);
+            }
+
+            input {
+                width: 70%;
+                padding: 5px;
+            }
+
+            button {
+                padding: 6px;
+                cursor: pointer;
+            }
+
+            li {
+                margin-top: 8px;
+                cursor: pointer;
+                margin: 8px 0;
+                padding: 8px;
+                background: #f2f2f2;
+                border-radius: 6px;
+            }
+
+            li:hover {
+                background: #ddd;
+            }
+
+        </style>
+    </head>
+
+    <body>
+        
+    <div class="box">
+          <h2>My To-Do List</h2>
+
+          <input id="taskInput" placeholder="Enter a task">
+          <button onclick="addTask()">Add</button>
+
+          <ul id="taskList"></ul>
+    </div>
+
+    <script>
+    function addTask() {
+        var input = document.getElementById("taskInput");
+        var taskText = input.value;
+
+        if (taskText === "") {
+            alert("Please enter a task!");
+            return;
+        }
+
+        var li = document.createElement("li");
+        li.innerHTML = taskText;
+
+        li.onclick = function() {
+            li.remove();
+        };
+
+        document.getElementById("taskList").appendChild(li);
+
+        input.value = "";
+    }
+ 
+    var input = document.getElementById("taskInput");
+
+    input.addEventListener("keypress", function(e) {
+        if (e.key === "Enter") {
+            addTask();
+         }
+    });
+    </script>
+
+</body>
+</html>
